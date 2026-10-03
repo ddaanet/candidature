@@ -62,14 +62,6 @@ au second, supprimés après triage sans copie conservée, et
 Notion `loadPageChunk` sont propres au repo Emploi, déplacés de
 `correctifs.md` vers `../Emploi/CLAUDE.md`.
 
-### Migration Notion vers fichiers locaux
-
-La Phase 1 est livrée. L'arbre Notion Recherche d'emploi est exporté vers le
-repo local Emploi par l'outil tools/notion-export, soit 29 candidatures avec
-leur frontmatter de statut, 38 passations figées, 15 fiches Sites et 6 notes
-de recherche. La Phase 2, qui fait lire au skill candidature les fichiers
-locaux au lieu de l'API Notion, reste à planifier et aura son propre plan.
-
 ### Correctifs migrés depuis Notion
 
 Déclencher un handoff après envoi de candidature, c'est le meilleur point de

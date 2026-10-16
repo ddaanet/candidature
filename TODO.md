@@ -56,6 +56,8 @@ au second, supprimés après triage sans copie conservée, et
   d'employeur pour une plateforme). `site-ouverture-playwright.md` : fin d'un
   script `connectOverCDP`, `browser.close()` vérifié sans fermeture
   d'onglet. `../Emploi/correctifs.md` vidé à l'en-tête près.
+- [ ] Vérifier en réel le Dismiss au shortlist (`cardDismissed`) au prochain
+  parcours LinkedIn.
 
 Écartés : `walk.mjs check --jobId` (backlog, fonction nouvelle du harnais).
 `welcomekit-frame.mjs`, `cvtry.py`, budgets de caractères du CV et méthode

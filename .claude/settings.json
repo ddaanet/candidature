@@ -12,12 +12,7 @@
       }
     ]
   },
-  "enabledPlugins": {
-    "claude-md-management@claude-plugins-official": true,
-    "gitlore@ddaanet": true,
-    "plugin-dev@claude-plugins-official": true,
-    "handoff@ddaanet": true
-  },
+  "enabledPlugins": {},
   "gitmoji": {
     "enabled": true
   },

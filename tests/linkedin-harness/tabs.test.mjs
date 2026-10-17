@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { liveTab, findByUrl } from '../lib/tabs.mjs';
+import { liveTab, findByUrl } from '../../tools/linkedin-harness/lib/tabs.mjs';
 
 const targets = [
   { type: 'page', id: 'AAA', url: 'https://www.linkedin.com/messaging/compose/' },

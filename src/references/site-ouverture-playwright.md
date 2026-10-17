@@ -25,8 +25,8 @@ commandes du harnais hors sandbox.
 
 Chaque agent travaille dans ses propres onglets nommés, jamais dans un
 onglet anonyme et jamais dans un onglet ouvert par le candidat. L'outil
-est `tab.mjs`, dans le dossier du harnais `tools/linkedin-harness/`.
-Il tient un registre par propriétaire qui associe chaque nom d'onglet à
+est `tab.mjs`, dans le dossier du harnais, `tools/linkedin-harness/` sous
+la racine du plugin (voir plus bas). Il tient un registre par propriétaire qui associe chaque nom d'onglet à
 sa cible dans le navigateur.
 
     node tab.mjs --owner wwr --tab listing open https://weworkremotely.com/
@@ -80,8 +80,19 @@ sortir par un proxy que `curl` n'emprunte pas.
 
 ## LinkedIn, harnais dédié
 
-Le parcours d'offres LinkedIn passe par le harnais
-`tools/linkedin-harness/` du dépôt candidature. Suivre son `README.md`.
+Le parcours d'offres LinkedIn passe par le harnais livré avec le plugin,
+dans `tools/linkedin-harness/` sous la racine du plugin. La racine est deux
+niveaux au-dessus du répertoire du skill. Lancer les commandes du harnais
+depuis son dossier et suivre son `README.md`.
+
+    cd "${CLAUDE_SKILL_DIR}/../../tools/linkedin-harness" && ./launch.sh
+
+Un hook de démarrage de session installe sa dépendance npm en arrière-plan,
+à la première session après l'installation ou la mise à jour du plugin.
+Si `node_modules/` manque dans le dossier du harnais, l'installation a
+échoué ou tourne encore. Son journal est `.npm-ci.log` dans le même
+dossier, il disparaît quand l'installation réussit.
+
 Le harnais ouvre le navigateur (`./launch.sh`) et pilote le parcours
 de cartes (`npm run walk`) sur l'un des deux flux pris en charge,
 `recommended` ou `top-applicant`. Il travaille dans son propre onglet et

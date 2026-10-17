@@ -7,7 +7,7 @@
     "walk": "node walk.mjs",
     "tab": "node tab.mjs",
     "cdp": "node cdp.mjs",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test ../../tests/linkedin-harness/*.test.mjs"
   },
   "dependencies": {
     "playwright-core": "^1.60.0"

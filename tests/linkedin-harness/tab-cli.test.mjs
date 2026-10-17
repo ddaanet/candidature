@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
-const TAB = join(dirname(fileURLToPath(import.meta.url)), '..', 'tab.mjs');
+const TAB = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'tools', 'linkedin-harness', 'tab.mjs');
 
 // Faux point HTTP du navigateur. Il sert /json/list, /json/new, /json/close et
 // /json/activate, et journalise les requêtes. Aucun websocket : une commande

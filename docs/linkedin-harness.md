@@ -3,7 +3,8 @@
 Harnais de contrôle navigateur pour le parcours d'offres LinkedIn sur la cible
 Claude Code. Réalise la couche navigateur prévue par la spec plugin du
 2026-04-24, section 5. Sert de socle au triage d'offres, construit par-dessus
-lors d'une itération suivante.
+lors d'une itération suivante. Le code vit dans `tools/linkedin-harness/`, les
+tests dans `tests/linkedin-harness/`.
 
 ## Contexte
 

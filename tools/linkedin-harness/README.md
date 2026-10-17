@@ -1,12 +1,17 @@
 # Harnais LinkedIn
 
 Contrôle navigateur Playwright pour le parcours d'offres LinkedIn sur Claude
-Code. La conception détaillée et la carte des flux sont dans DESIGN.md.
+Code. La conception détaillée et la carte des flux sont dans
+[docs/linkedin-harness.md](../../docs/linkedin-harness.md), les tests dans
+tests/linkedin-harness/ (npm test les lance).
 
 ## Prérequis
 
-Un chromium système et node. La dépendance s'installe avec npm install dans ce
-dossier. Elle ne télécharge pas de navigateur. Les commandes qui attachent le
+Un chromium système et node. Dans le plugin installé, un hook SessionStart
+installe la dépendance en arrière-plan par npm ci --omit=dev dans ce dossier,
+avec son journal dans .npm-ci.log en cas d'échec. Dans une copie de
+développement, npm ci l'installe à la main. Elle ne télécharge pas de
+navigateur. Les commandes qui attachent le
 navigateur tournent hors sandbox.
 
 ## Lancer le navigateur

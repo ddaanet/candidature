@@ -148,8 +148,8 @@ formulaire :
 
 3. Charger le protocole d'étayage (`references/etayage.md`) et
    auditer le brouillon. L'agent découvre le protocole après avoir généré
-   le brouillon. Cette séparation est intentionnelle (voir DESIGN.md
-   D-22). Corriger le brouillon selon les résultats de l'audit.
+   le brouillon. Cette séparation est intentionnelle. Corriger le
+   brouillon selon les résultats de l'audit.
 
 4. Si le navigateur est disponible, ouvrir la page de l'offre puis celle
    du formulaire, le formulaire au premier plan. Le candidat se prononce

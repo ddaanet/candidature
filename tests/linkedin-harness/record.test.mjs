@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateRecord } from '../lib/record.mjs';
+import { validateRecord } from '../../tools/linkedin-harness/lib/record.mjs';
 
 const valid = () => ({
   title: 'Ornikar — Data Software Engineer',

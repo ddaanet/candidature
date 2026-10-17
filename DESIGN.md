@@ -842,8 +842,10 @@ intention, dont les choix validés notés ci-dessous (chromium à profil
 persistant et port CDP, navigation par arbre d'accessibilité).
 `references/site-ouverture-playwright.md` pointe sur le harnais pour
 LinkedIn et décrit l'approche ad hoc pour les autres sites. Le harnais
-reste hors du contenu skill, il vit dans une copie locale du dépôt, pas
-dans le cache plugin. Spec 2026-04-24, section 5, réconciliée.
+reste hors du contenu skill mais tourne depuis le plugin installé, sous
+`tools/linkedin-harness/` de la racine du plugin dans le cache, sa
+dépendance npm posée au démarrage de session (D-49). Sa conception détaillée
+est dans `docs/linkedin-harness.md`. Spec 2026-04-24, section 5, réconciliée.
 
 Le harnais porte aussi `tab.mjs` et `cdp.mjs` depuis le 2026-09-26, des
 onglets nommés par agent pour tout site, parce que plusieurs agents pilotent
@@ -882,7 +884,8 @@ et noms accessibles) plutôt que par les classes CSS, parce que LinkedIn fait
 tourner ses classes à chaque déploiement mais ne peut pas altérer la couche
 d'accessibilité sans casser les lecteurs d'écran.
 
-Le harnais et sa conception détaillée vivent dans tools/linkedin-harness/. Les
+Le harnais vit dans tools/linkedin-harness/, sa conception détaillée dans
+docs/linkedin-harness.md. Les
 décisions formelles de la migration plugin sont rédigées ci-dessus (D-33 à
 D-36), et D-35 (couche navigateur) reprend ces choix validés. Le parcours des
 offres reste hors périmètre, conforme à la spec.
@@ -1310,6 +1313,34 @@ tel quel, aux chemins codés en dur. Des budgets de caractères par type de
 ligne, propres à un CV donné, que `cv/README.md` du repo de données note au
 lieu du skill.
 
+### D-49 : Dépendance npm du harnais installée au démarrage de session
+
+Choix retenu : un hook SessionStart du plugin (`hooks/hooks.json`,
+`hooks/scripts/install-harness.sh`) lance `npm ci --omit=dev` dans
+`tools/linkedin-harness/` de l'arbre du plugin, en arrière-plan. Le skill
+pointe sur le harnais sous la racine du plugin, plus sur une copie de
+développement du dépôt. `package-lock.json` est versionné, l'installation
+reproduit donc la version de playwright-core figée par le dépôt. Le cache
+plugin est un répertoire par version, une mise à jour repart d'une
+installation neuve sans rien migrer.
+
+Le hook suit celui du plugin ghmem qui construit son environnement Python. Une
+installation réussie laisse un marqueur dans `node_modules/`, et les sessions
+suivantes ne font rien. Un verrou par répertoire empêche deux sessions
+d'installer en même temps, un verrou de plus de dix minutes est repris. Un
+échec garde son journal, `.npm-ci.log` dans le dossier du harnais, que le
+skill nomme. Sans node ni npm, le hook le dit au candidat en une ligne. Un
+`node_modules/` déjà garni sans marqueur est celui d'une copie de
+développement, laissé tel quel.
+
+Alternatives écartées. Une copie locale du dépôt, l'état antérieur, demande au
+candidat non technique de cloner un dépôt et d'y lancer npm, et sépare la
+version du harnais de celle du skill qui le pilote. Une installation
+synchrone bloquerait le démarrage de chaque première session le temps du
+téléchargement. Livrer `node_modules/` dans le dépôt alourdirait chaque
+installation d'une dépendance que seuls les utilisateurs de la couche
+navigateur emploient.
+
 ---
 
 ## Alternatives écartées globales
@@ -1427,6 +1458,7 @@ candidature/
   build/
     build.sh
   plugin-dev/
+  hooks/
   tools/
 ```
 
@@ -1440,7 +1472,8 @@ vendu par git subtree (D-45). Les scripts `init_repo.py` et `validate.py` sont
 embarqués dans le plugin (D-43, D-44). Les fichiers de phase dans `references/`
 remplacent le workflow monolithique SKILL.md (D-24). Le dispatcher charge une
 phase à la fois. Le stockage persistant est une arborescence de fichiers dans le
-repo de données (D-42), pas Notion.
+repo de données (D-42), pas Notion. `hooks/` installe la dépendance npm du
+harnais de `tools/linkedin-harness/` au démarrage de session (D-49).
 
 ---
 
@@ -1525,7 +1558,7 @@ concernés.
 |---|-------|---------|--------|--------|
 | 20 | Double cible depuis `src/` via préprocesseur awk | DESIGN.md D-33 | spec 2026-04-24 §1, §3, §4 | Étayé |
 | 21 | Artefacts Claude Code versionnés, pas de lifecycle hook à l'installation | DESIGN.md D-34 | spec 2026-04-24 §4 | Étayé |
-| 22 | Couche navigateur via harnais Playwright local, hors sandbox, pas le MCP | DESIGN.md D-35 | spec 2026-04-24 §5, tools/linkedin-harness/README.md | Étayé |
+| 22 | Couche navigateur via harnais Playwright local, hors sandbox, pas le MCP | DESIGN.md D-35 | spec 2026-04-24 §5, tools/linkedin-harness/README.md, docs/linkedin-harness.md | Étayé |
 | 23 | Suppression de version_check sur Claude Code, mises à jour par la marketplace | DESIGN.md D-36 | spec 2026-04-24 §6 | Étayé |
 
 ### Affirmations du pivot fichiers (décisions D-41 à D-45)
@@ -1556,7 +1589,7 @@ concernés.
 
 | # | Affirmation | Fichier | Source | Statut |
 |---|-------|---------|--------|--------|
-| 38 | Le Dismiss n'existe que dans la liste paginée du flux, une carte que le flux ne rend plus ne peut plus être marquée traitée | DESIGN.md D-40 | Emploi/sites/linkedin.md 2026-09-01 et 2026-09-08, sonde du 2026-09-26 dans tools/linkedin-harness/DESIGN.md | Étayé |
+| 38 | Le Dismiss n'existe que dans la liste paginée du flux, une carte que le flux ne rend plus ne peut plus être marquée traitée | DESIGN.md D-40 | Emploi/sites/linkedin.md 2026-09-01 et 2026-09-08, sonde du 2026-09-26 dans docs/linkedin-harness.md | Étayé |
 
 ### Affirmations de la couche navigateur partagée (D-35)
 
@@ -1620,6 +1653,12 @@ concernés.
 | 79 | Teamtailor : `jobs.json`, JSON-LD non fiable, `data-question-mandatory`, bannière qui capture le focus, curseur répondu d'office | references/sites/teamtailor.md | Emploi/sites/teamtailor.md, Emploi/sites/teamtailor-chapsvision.md, brief du 2026-08-27 (non conservé) | Étayé |
 | 80 | WTTJ : recherche fermée, sitemaps et API v1, dates et métadonnées différentes de l'employeur, `application_fields` décrit l'agrégateur | references/sites/wttj.md | Emploi/sites/wttj-welcome-to-the-jungle.md, Emploi/sites/workable-riot.md, Emploi/sites/lever-pigment.md, brief du 2026-08-27 (non conservé) | Étayé |
 | 81 | Un script `connectOverCDP` sans déconnexion ne se termine pas, `browser.close()` ne ferme aucun onglet | references/site-ouverture-playwright.md | brief du 2026-08-27 (non conservé), essai du 2026-09-30 sur un chromium jetable, playwright-core 1.60.0 | Étayé |
+
+### Affirmations de l'installation du harnais (D-49)
+
+| # | Affirmation | Fichier | Source | Statut |
+|---|-------|---------|--------|--------|
+| 82 | Le hook SessionStart installe la dépendance du harnais par `npm ci --omit=dev`, marqueur, verrou, journal d'échec, message sans node ni npm | DESIGN.md D-49, DESIGN.md D-35, references/site-ouverture-playwright.md | hooks/scripts/install-harness.sh, essai du 2026-10-17 sur une copie de l'arbre (installation, seconde session sans effet, PATH sans node) | Étayé |
 
 ### Bilan
 

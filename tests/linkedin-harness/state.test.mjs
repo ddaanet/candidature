@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
   initState, setCurrent, addShortlist, addDismiss, addSeen, targetMet, loadState, saveState,
-} from '../lib/state.mjs';
+} from '../../tools/linkedin-harness/lib/state.mjs';
 
 const base = () => initState({ stream: 'recommended', target: 3, root: 'root1', startedAt: '2026-06-09T00:00:00Z' });
 

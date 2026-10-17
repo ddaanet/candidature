@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
-const WALK = join(dirname(fileURLToPath(import.meta.url)), '..', 'walk.mjs');
+const WALK = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'tools', 'linkedin-harness', 'walk.mjs');
 
 // Le CDP pointe sur un port fermé : un appel qui atteindrait le navigateur
 // échouerait sur ECONNREFUSED au lieu du refus d'arguments attendu.

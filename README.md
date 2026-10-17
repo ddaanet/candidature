@@ -46,8 +46,10 @@ dossier par candidature, les recherches contextuelles, les fiches de
 site, les tendances. Au premier lancement dans un dossier vide,
 l'assistant propose de créer la structure de départ.
 
-La couche navigateur utilise le harnais Playwright local décrit dans
-`tools/linkedin-harness/` et exige un chromium système.
+La couche navigateur utilise le harnais Playwright livré avec le plugin
+dans `tools/linkedin-harness/`. Elle exige un chromium système et Node.js.
+La dépendance du harnais s'installe d'elle-même en arrière-plan au démarrage
+de la première session après l'installation ou la mise à jour du plugin.
 
 ## Pour commencer
 

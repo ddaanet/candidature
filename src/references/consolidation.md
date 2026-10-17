@@ -60,8 +60,3 @@ fichier de référence. Une observation corrigée par une observation plus
 récente se consolide dans son état corrigé. Une conduite datée de l'époque
 du navigateur par extension, remplacée depuis par le pilotage CDP, ne se
 consolide pas.
-
-## Sources
-
-Les fondements théoriques (cycle runbook, critères de maturation,
-théorie du signal) sont documentés dans DESIGN.md.

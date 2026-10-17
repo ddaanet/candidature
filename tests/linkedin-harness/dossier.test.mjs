@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync, readFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { renderDossier, createShortlistDossier } from '../lib/dossier.mjs';
+import { renderDossier, createShortlistDossier } from '../../tools/linkedin-harness/lib/dossier.mjs';
 
 const record = () => ({
   title: 'Ornikar — Data Software Engineer',

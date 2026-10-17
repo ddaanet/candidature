@@ -83,3 +83,16 @@ validation (prompt injection, qualité).
 Extension de preparation-entretien.md. Exercice interactif de préparation.
 
 - [ ] Concevoir le format (conversationnel, scénarisé, mixte)
+
+### Suites de la migration plugin-dev 0.11
+
+- [ ] Confirmer en session réelle que le `systemMessage` d'une ligne du hook
+  SessionStart asynchrone (`npm ci`, node/npm absent, installation échouée)
+  atteint l'utilisateur ; sinon, revenir au hook synchrone de ghmem avec un
+  délai.
+- [ ] `walk.mjs` garde son état de parcours à côté de lui, soit dans un
+  répertoire par version du cache de plugin : une mise à jour perd un parcours
+  en cours. Sortir cet état de la racine du plugin.
+- [ ] Migrer `DESIGN.md` vers la structure `docs/` (hub `docs/design.md` et
+  nœuds `docs/references/`) selon `craft:design-doc-writing`, puis ne garder
+  que `docs` dans `dist.include`.

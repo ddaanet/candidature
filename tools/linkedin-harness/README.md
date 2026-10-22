@@ -1,9 +1,7 @@
 # Harnais LinkedIn
 
 Contrôle navigateur Playwright pour le parcours d'offres LinkedIn sur Claude
-Code. La conception détaillée et la carte des flux sont dans
-[docs/linkedin-harness.md](../../docs/linkedin-harness.md), les tests dans
-tests/linkedin-harness/ (npm test les lance).
+Code.
 
 ## Prérequis
 

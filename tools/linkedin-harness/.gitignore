@@ -1,0 +1,8 @@
+node_modules/
+tmp/
+*.png
+.env
+*.env
+*.token
+.npm-ci.lock/
+.npm-ci.log

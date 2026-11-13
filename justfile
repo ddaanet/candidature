@@ -3,7 +3,7 @@ import 'plugin-dev/release.just'
 # Recettes du repo candidature.
 
 # Vérifications avant commit. gitlore et `just release` passent par cette porte.
-precommit: check-refs check-frontmatter check-modes
+precommit: check-refs check-size check-frontmatter check-modes
     ./build/build.sh
     ./check.sh
 

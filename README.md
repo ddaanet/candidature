@@ -28,7 +28,7 @@ psychologie du recrutement.
 
 Le skill est un plugin Claude Code. Depuis la marketplace ddaanet :
 
-    /plugin marketplace add ddaanet/claude-plugins
+    /plugin marketplace add ddaanet/plugins
     /plugin install candidature@ddaanet
 
 Pour le développement local, après un build, pointer Claude Code sur le
